@@ -3,6 +3,8 @@
 
 #include <vector>
 
+#include "food.h"
+
 struct Point {
   int x;
   int y;
@@ -16,25 +18,26 @@ struct Point {
 enum class Dir : int { UP, DOWN, LEFT, RIGHT };
 
 class Snake {
-private:
-  // 蛇的大小
-  int size_;
-  // 蛇的方向
-  Dir dir_;
-  // 蛇的速度
-  int speed_;
-  // 蛇的坐标, position_[0]为蛇头
-  std::vector<Point> position_;
-
 public:
-  Snake(int size = 1, Dir dir = Dir::RIGHT, int speed = 10,
-        std::vector<Point> position = {Point(20, 20)});
+  Snake(const int size = 1, const Dir dir = Dir::RIGHT, const int speed = 10,
+        const std::vector<Point> position = {Point(20, 20)});
 
   int GetSnakeSize() const { return size_; }
   std::vector<Point> GetSnakePoints() const { return position_; }
   Dir GetSnakeDir() const { return dir_; }
-  void SetSnakeDir(Dir dir) { dir_ = dir; }
+  void SetSnakeDir(const Dir dir) { dir_ = dir; }
   void Move();
+  void EatFood(Food &food);
+
+private:
+  // length of the snake
+  int size_;
+  // snake head direction
+  Dir dir_;
+  // snake speed
+  int speed_;
+  // positions of body, position_[0]is the head
+  std::vector<Point> position_;
 };
 
 #endif

@@ -1,6 +1,9 @@
 #include "snake.h"
 
-Snake::Snake(int size, Dir dir, int speed, std::vector<Point> position)
+#include <cmath>
+
+Snake::Snake(const int size, const Dir dir, const int speed,
+             const std::vector<Point> position)
     : size_{size}, dir_{dir}, speed_{speed}, position_{position} {
   if (size > 1) {
     for (int i = 1; i < size; i++) {
@@ -54,5 +57,34 @@ void Snake::Move() {
     break;
   default:
     break;
+  }
+}
+
+void Snake::EatFood(Food &food) {
+  if (abs(position_[0].x - food.x_) < 10 + food.r_ &&
+      abs(position_[0].y - food.y_) < 10 + food.r_) {
+    food.is_eaten_ = true;
+    // snake grow
+    switch (dir_) {
+    case Dir::UP:
+      position_.push_back(
+          Point(position_[size_ - 1].x, position_[size_ - 1].y + 20));
+      break;
+    case Dir::DOWN:
+      position_.push_back(
+          Point(position_[size_ - 1].x, position_[size_ - 1].y - 20));
+      break;
+    case Dir::LEFT:
+      position_.push_back(
+          Point(position_[size_ - 1].x + 20, position_[size_ - 1].y));
+      break;
+    case Dir::RIGHT:
+      position_.push_back(
+          Point(position_[size_ - 1].x - 20, position_[size_ - 1].y));
+      break;
+    default:
+      break;
+    }
+    size_++;
   }
 }
