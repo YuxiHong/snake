@@ -5,6 +5,8 @@
 
 #include "food.h"
 
+namespace hyx_game {
+
 struct Point {
   int x;
   int y;
@@ -40,4 +42,5 @@ private:
   std::vector<Point> position_;
 };
 
+} // namespace hyx_game
 #endif

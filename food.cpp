@@ -3,6 +3,8 @@
 #include <ctime>
 #include <random>
 
+namespace hyx_game {
+
 Food::Food() : is_eaten_{false} {
   auto seed_time = clock();
   srand(seed_time);
@@ -30,3 +32,5 @@ Food &Food::operator=(Food &&temp_food) {
   rgb_color_ = temp_food.rgb_color_;
   return *this;
 }
+
+} // namespace hyx_game

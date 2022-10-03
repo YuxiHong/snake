@@ -7,8 +7,8 @@
 #include "food.h"
 #include "snake.h"
 
-void GameDraw(Snake &snake, Food &food);
-void KeyControl(Snake &snake);
+void GameDraw(hyx_game::Snake &snake, hyx_game::Food &food);
+void KeyControl(hyx_game::Snake &snake);
 
 int main() {
   // music
@@ -18,9 +18,10 @@ int main() {
   initgraph(1280, 720 /*, SHOWCONSOLE*/);
 
   // init snake
-  Snake my_snake{3, Dir::RIGHT, 20, {Point(100, 20)}};
+  hyx_game::Snake my_snake{
+      3, hyx_game::Dir::RIGHT, 20, {hyx_game::Point(100, 20)}};
   // init food
-  Food my_food;
+  hyx_game::Food my_food;
   // draw
   GameDraw(my_snake, my_food);
 
@@ -33,7 +34,7 @@ int main() {
     if (!my_food.GetFoodIsEaten())
       my_snake.EatFood(my_food);
     else
-      my_food = std::move(Food());
+      my_food = std::move(hyx_game::Food());
 
     GameDraw(my_snake, my_food);
     Sleep(50);
@@ -42,7 +43,7 @@ int main() {
   return 0;
 }
 
-void GameDraw(Snake &snake, Food &food) {
+void GameDraw(hyx_game::Snake &snake, hyx_game::Food &food) {
   BeginBatchDraw();
   // set background color
   setbkcolor(RGB(233, 134, 34));
@@ -50,7 +51,7 @@ void GameDraw(Snake &snake, Food &food) {
 
   // draw snake
   setfillcolor(DARKGRAY);
-  for (Point point : snake.GetSnakePoints()) {
+  for (hyx_game::Point point : snake.GetSnakePoints()) {
     solidcircle(point.x, point.y, 10);
   }
 
@@ -64,38 +65,39 @@ void GameDraw(Snake &snake, Food &food) {
   EndBatchDraw();
 }
 
-void KeyControl(Snake &snake) {
+void KeyControl(hyx_game::Snake &snake) {
   if (_kbhit()) {
     switch (_getch()) {
     case 'w':
     case 'W':
-      if (Dir::DOWN != snake.GetSnakeDir() &&
+      if (hyx_game::Dir::DOWN != snake.GetSnakeDir() &&
           snake.GetSnakePoints()[0].x > 10 &&
           snake.GetSnakePoints()[0].x < 1270) {
-        snake.SetSnakeDir(Dir::UP);
+        snake.SetSnakeDir(hyx_game::Dir::UP);
       }
       break;
     case 's':
     case 'S':
-      if (Dir::UP != snake.GetSnakeDir() && snake.GetSnakePoints()[0].x > 10 &&
+      if (hyx_game::Dir::UP != snake.GetSnakeDir() &&
+          snake.GetSnakePoints()[0].x > 10 &&
           snake.GetSnakePoints()[0].x < 1270) {
-        snake.SetSnakeDir(Dir::DOWN);
+        snake.SetSnakeDir(hyx_game::Dir::DOWN);
       }
       break;
     case 'a':
     case 'A':
-      if (Dir::RIGHT != snake.GetSnakeDir() &&
+      if (hyx_game::Dir::RIGHT != snake.GetSnakeDir() &&
           snake.GetSnakePoints()[0].y > 10 &&
           snake.GetSnakePoints()[0].y < 710) {
-        snake.SetSnakeDir(Dir::LEFT);
+        snake.SetSnakeDir(hyx_game::Dir::LEFT);
       }
       break;
     case 'd':
     case 'D':
-      if (Dir::LEFT != snake.GetSnakeDir() &&
+      if (hyx_game::Dir::LEFT != snake.GetSnakeDir() &&
           snake.GetSnakePoints()[0].y > 10 &&
           snake.GetSnakePoints()[0].y < 710) {
-        snake.SetSnakeDir(Dir::RIGHT);
+        snake.SetSnakeDir(hyx_game::Dir::RIGHT);
       }
       break;
     case ' ':

@@ -3,6 +3,8 @@
 
 #include <array>
 
+namespace hyx_game {
+
 class Food {
   friend class Snake;
 
@@ -26,4 +28,5 @@ private:
   std::array<int, 3> rgb_color_;
 };
 
+} // namespace hyx_game
 #endif

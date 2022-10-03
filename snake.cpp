@@ -2,6 +2,8 @@
 
 #include <cmath>
 
+namespace hyx_game {
+
 Snake::Snake(const int size, const Dir dir, const int speed,
              const std::vector<Point> position)
     : size_{size}, dir_{dir}, speed_{speed}, position_{position} {
@@ -88,3 +90,5 @@ void Snake::EatFood(Food &food) {
     size_++;
   }
 }
+
+} // namespace hyx_game
